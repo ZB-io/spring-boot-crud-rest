@@ -1,0 +1,74 @@
+{
+  "scenarios": [
+    {
+      "type": "functional",
+      "title": "Verify Debug Message Logging for Empty gherkinData",
+      "description": "Ensure that debug messages are logged correctly when gherkinData is empty.",
+      "testId": "TC-001",
+      "testDescription": "Test the logging functionality when gherkinData is empty for all discovered entities.",
+      "prerequisites": "Ensure the application is running and accessible. Access to logs is required.",
+      "stepsToPerform": "1. Trigger the application endpoint that processes entities.\n2. Check the application logs for debug messages.\n3. Verify that a message indicating '7 entities discovered but gherkinData is empty for all' is logged.",
+      "expectedResult": "The debug message is logged as expected, indicating the empty state of gherkinData."
+    },
+    {
+      "type": "functional",
+      "title": "Functional Test Generation from Java Source",
+      "description": "Verify that functional tests are generated from Java source code for application endpoints.",
+      "testId": "TC-002",
+      "testDescription": "Ensure that the functional test generation process creates Gherkin files for all defined controller methods in the Spring Boot application.",
+      "prerequisites": "Access to the Java source code repository with at least one controller method defined.",
+      "stepsToPerform": "1. Access the Java source code repository.\n2. Identify all controller methods in the Spring Boot application.\n3. Use the RoostGPT tool to trigger functional test generation.\n4. Verify that Gherkin files are generated for each controller method.",
+      "expectedResult": "Gherkin files are successfully generated for all controller methods, covering all endpoints."
+    },
+    {
+      "type": "functional",
+      "title": "Boundary Value Analysis for Endpoint Input Parameters",
+      "description": "Perform boundary value analysis to ensure endpoints handle edge cases correctly.",
+      "testId": "TC-003",
+      "testDescription": "Test the application's endpoints with boundary values for input parameters to ensure proper handling and response.",
+      "prerequisites": "Knowledge of the input parameters and their valid ranges for each endpoint.",
+      "stepsToPerform": "1. Identify endpoints and their input parameters.\n2. Determine boundary values for each parameter (e.g., min, max, just below min, just above max).\n3. Send requests to the endpoints using these boundary values.\n4. Verify the responses for correctness and error handling.",
+      "expectedResult": "Endpoints correctly handle boundary values, returning appropriate responses or error messages."
+    },
+    {
+      "type": "functional",
+      "title": "Role-Based Access and Permissions",
+      "description": "Ensure that role-based access and permissions are correctly enforced across the application.",
+      "testId": "TC-004",
+      "testDescription": "Use decision table testing to verify that users with different roles have appropriate access and permissions to application features.",
+      "prerequisites": "User accounts with different roles must exist in the system.",
+      "stepsToPerform": "1. Identify application features and the roles that should have access.\n2. Create a decision table mapping roles to features.\n3. Log in as a user with each role.\n4. Attempt to access features according to the decision table.\n5. Verify access is granted or denied as expected.",
+      "expectedResult": "Users can only access features permitted by their roles, and unauthorized access is denied."
+    },
+    {
+      "type": "functional",
+      "title": "State Transition Testing for Workflow Processes",
+      "description": "Validate state transitions in workflow processes to ensure correct behavior.",
+      "testId": "TC-005",
+      "testDescription": "Conduct state transition testing to verify that workflow processes transition correctly between states.",
+      "prerequisites": "Knowledge of the workflow processes and their states.",
+      "stepsToPerform": "1. Identify workflow processes and their possible states.\n2. Define valid state transitions for each process.\n3. Trigger state transitions through the application interface.\n4. Verify that transitions occur as defined and that the system reflects the new state.",
+      "expectedResult": "Workflow processes transition correctly between states, maintaining data integrity and process logic."
+    },
+    {
+      "type": "functional",
+      "title": "Data Integrity and Refresh Logic Validation",
+      "description": "Ensure data integrity and correct refresh logic for endpoint responses.",
+      "testId": "TC-006",
+      "testDescription": "Test that endpoint responses maintain data integrity and refresh logic is correctly implemented.",
+      "prerequisites": "Access to the application and knowledge of data refresh triggers.",
+      "stepsToPerform": "1. Identify endpoints that provide data responses.\n2. Trigger data changes in the system.\n3. Access the endpoints to retrieve data.\n4. Verify that the data reflects the latest changes and maintains integrity.",
+      "expectedResult": "Endpoint responses are up-to-date and maintain data integrity after changes."
+    },
+    {
+      "type": "functional",
+      "title": "Alert Classification and Handling",
+      "description": "Test alert classification and handling for all severity levels.",
+      "testId": "TC-007",
+      "testDescription": "Ensure that alerts are correctly classified and handled according to their severity levels.",
+      "prerequisites": "Knowledge of alert types and severity levels in the application.",
+      "stepsToPerform": "1. Trigger alerts of different severity levels in the application.\n2. Monitor the system's response to each alert.\n3. Verify that alerts are classified correctly and handled according to their severity.",
+      "expectedResult": "Alerts are classified and handled appropriately, with correct actions taken for each severity level."
+    }
+  ]
+}
